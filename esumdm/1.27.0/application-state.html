@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Application State</title>
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css">
+	<style>
+		.generated {
+			color: #999;
+			font-size: 0.8rem;
+			margin-top: 3rem;
+			border-top: 1px solid #ddd;
+			padding-top: 1rem;
+		}
+	</style>
+</head>
+<body>
+<h1>Application State</h1>
+<p>Reference for the state esumdm keeps between runs, in
+<code>/Library/Preferences/io.enterprisesoftwareupdate.esumdm.state.plist</code>.
+esumdm writes this file itself; it's documented for troubleshooting, not for
+configuration. It holds metadata only, never postflight scripts.</p>
+<p>The <code>update_running</code> key written by earlier versions is no longer used in this
+version: esumdm ignores it, and an in-flight macOS update is indicated by
+<code>update_running_version</code> alone.</p>
+<p><strong>Preference Domain:</strong> <code>io.enterprisesoftwareupdate.esumdm.state</code></p>
+<h2><code>last_successful_os_version</code></h2>
+<p>Last Recorded OS Version.</p>
+<p><strong>String</strong></p>
+<p>The OS version ESUMDM saw at its last startup. Recorded every startup so forced postflight runs once per OS version change. The key keeps its old name for existing state files.</p>
+<pre><code class="language-xml">&lt;key&gt;last_successful_os_version&lt;/key&gt;
+&lt;string&gt;15.7.2&lt;/string&gt;
+</code></pre>
+<h2><code>third_party_postflight_hash</code></h2>
+<p>Third-Party Postflight Hash.</p>
+<p><strong>String</strong></p>
+<p>SHA-256 of the postflight triggers when the third_party workflow began. Same rules as update_running_postflight_hash.</p>
+<pre><code class="language-xml">&lt;key&gt;third_party_postflight_hash&lt;/key&gt;
+&lt;string&gt;3f2a9c…e81b&lt;/string&gt;
+</code></pre>
+<h2><code>third_party_receipt_base</code></h2>
+<p>Third-Party Receipt Base.</p>
+<p><strong>String</strong></p>
+<p>The third_party_deadline_receipt base the in-flight third_party workflow wrote its started receipt under, so the receipts can be found after the reboot even if the configured base changes. The receipts remain the source of truth for whether to resume.</p>
+<pre><code class="language-xml">&lt;key&gt;third_party_receipt_base&lt;/key&gt;
+&lt;string&gt;acme-onboarding&lt;/string&gt;
+</code></pre>
+<h2><code>update_running_postflight_hash</code></h2>
+<p>macOS Update Postflight Hash.</p>
+<p><strong>String</strong></p>
+<p>SHA-256 of the postflight triggers when the macOS update began. After the reboot, ESUMDM logs a warning if the current triggers hash differently, then runs the current ones. Absent in state from older versions.</p>
+<pre><code class="language-xml">&lt;key&gt;update_running_postflight_hash&lt;/key&gt;
+&lt;string&gt;3f2a9c…e81b&lt;/string&gt;
+</code></pre>
+<h2><code>update_running_version</code></h2>
+<p>macOS Update Running Version.</p>
+<p><strong>String</strong></p>
+<p>The macOS version being installed. Set before the install's reboot and cleared when the workflow is closed out. Absent when no macOS update is in flight.</p>
+<pre><code class="language-xml">&lt;key&gt;update_running_version&lt;/key&gt;
+&lt;string&gt;15.7.2&lt;/string&gt;
+</code></pre>
+
+	<p class="generated">esumdm 1.27.0</p>
+</body>
+</html>
